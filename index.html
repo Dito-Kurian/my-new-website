@@ -1,0 +1,120 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}</style>
+<title>For Alooo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Nunito:wght@400;700&display=swap">
+<style>
+/* one soft column: greeting, breathe, hug, notes */
+:root{--bg:#eef0fb;--card:#fff;--fg:#2c2a4a;--soft:#66638a;--accent:#7a5cc2;--glow:#f4b6c8;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#191730;--card:#242142;--fg:#eeeafc;--soft:#aaa5cc;--accent:#b7a0f2;--glow:#8d4d70;--on:#191730;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#191730;--card:#242142;--fg:#eeeafc;--soft:#aaa5cc;--accent:#b7a0f2;--glow:#8d4d70;--on:#191730;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:17px/1.6 Nunito,system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px}
+main{max-width:34rem;margin:auto;display:grid;gap:44px;text-align:center}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:500;margin:0 0 8px;line-height:1.2}
+h1{font-size:2.8rem}h2{font-size:1.5rem}p{margin:8px 0}
+.soft{color:var(--soft)}
+button{font:700 1rem Nunito,system-ui,sans-serif;border:0;border-radius:99px;padding:12px 24px;background:var(--accent);color:var(--on);cursor:pointer}
+.stage{height:210px;display:grid;place-items:center}
+#orb{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 72%);transform:scale(.6);transition:transform 4s ease-in-out}
+details{background:var(--card);border-radius:16px;padding:14px 18px;text-align:left;margin-top:10px}
+summary{cursor:pointer;font-weight:700}
+#hugmsg{min-height:3.2em}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#bubbles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:320px;margin:12px auto}
+#bubbles button{aspect-ratio:1;padding:0;border-radius:50%;background:radial-gradient(circle at 32% 30%,var(--card),var(--glow))}
+#bubbles button.pop{opacity:.18;transform:scale(.7)}
+#warm{position:fixed;inset:0;background:radial-gradient(circle,var(--glow),transparent 80%);opacity:0;pointer-events:none;transition:opacity .6s}
+#warm.on{opacity:.9;transition:opacity 4s}
+#hug{position:relative;z-index:2;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#hugmsg{position:relative;z-index:2}
+#spud{width:170px;max-width:100%;display:block;margin:0 auto;cursor:pointer;background:none;padding:0;border-radius:24px}
+#spud svg{display:block;width:100%;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){#spud svg{animation:none}}
+#say{min-height:3.2em;font-weight:700}
+.menu button,#meter button{background:var(--card);color:var(--fg);padding:10px 16px}
+section{background:color-mix(in srgb,var(--card) 55%,transparent);border-radius:28px;padding:24px 16px}
+main{gap:24px}
+.quote{background:var(--card);border-radius:16px;padding:14px 18px;text-align:left;margin-top:10px}
+.quote b{display:block;font-family:Fraunces,Georgia,serif;font-weight:500;margin-bottom:2px}
+.rules{background:var(--card);border-radius:16px;padding:14px 18px 14px 36px;text-align:left;margin:14px 0 0}
+.rules li{margin:6px 0}
+</style>
+<div id="warm"></div>
+<main>
+<header><h1>Hey Alooo 🌙</h1>
+<p>I wanted to be right there with you, but I can't be. So I sent someone small and squishy to keep you company.</p>
+<p>Maybe it's a heavy day, a sleepy day, or a "give me all the cuddles" day. Whenever you open this, it's all for you.</p>
+<p class="soft">No need to reply. No need to do anything. Just get cosy and take it easy.</p>
+<button id="spud" aria-label="Poke the potato">
+<svg viewBox="0 0 200 190" aria-hidden="true">
+<ellipse cx="100" cy="92" rx="66" ry="78" fill="#dcb57c"/>
+<circle cx="70" cy="42" r="3" fill="#b98f58"/><circle cx="134" cy="56" r="4" fill="#b98f58"/><circle cx="116" cy="28" r="2.5" fill="#b98f58"/>
+<g stroke="#4a3428" stroke-width="4" fill="none" stroke-linecap="round"><path id="eyes" d="M68 82q9-9 18 0M114 82q9-9 18 0"/><path id="mouth" d="M85 103q15 14 30 0"/></g>
+<circle cx="62" cy="100" r="9" fill="#f08fa6" opacity=".7"/><circle cx="138" cy="100" r="9" fill="#f08fa6" opacity=".7"/>
+<path d="M24 128q76-26 152 0l12 48q-88 22-176 0z" fill="#7a5cc2"/>
+<path d="M24 128q76 30 152 0" stroke="#b7a0f2" stroke-width="9" fill="none" stroke-linecap="round"/>
+<g fill="#f4b6c8"><circle cx="55" cy="160" r="5"/><circle cx="100" cy="170" r="5"/><circle cx="145" cy="158" r="5"/></g>
+</svg></button>
+<p id="say" aria-live="polite">Meet Potato, your cuddle buddy for today. Go on, give it a poke!</p>
+<p class="soft">What would feel nice right now?</p>
+<div class="row menu"><button data-go="s-breathe">Calm me</button><button data-go="s-pop">Distract me</button><button data-go="s-hug">Hug me</button><button data-go="s-jar">Make me smile</button></div></header>
+<section><h2>How bad is it?</h2>
+<div class="row" id="meter"><button>Meh</button><button>Ouch</button><button>Bad</button><button>The worst</button></div>
+<p id="painmsg" aria-live="polite"></p></section>
+<section id="s-breathe"><h2>Breathe with me</h2>
+<div class="stage"><div id="orb"></div></div>
+<p id="cue" aria-live="polite">Slow and easy, whenever you're ready.</p>
+<button id="breathe">Start</button></section>
+<section id="s-hug"><h2>Need a hug?</h2>
+<button id="hug">Press and hold 🤗</button>
+<p id="hugmsg" aria-live="polite"></p></section>
+<section id="s-pop"><h2>Pop the pain away</h2><p class="soft">Not real medicine. Very satisfying.</p>
+<div id="bubbles"></div><button id="refill">More bubbles</button></section>
+<section id="s-jar"><h2>Comfort jar 🫙</h2><button id="jar">Pull out a note</button><p id="note" aria-live="polite"></p></section>
+<section><h2>Famous words for hard days 👑</h2><p class="soft">Completely made up. Please don't quote these in an exam.</p>
+<div class="quote"><b>Albert Einstein</b>"Two things are infinite: the universe and the amount of snacks needed on a hard day. And I'm not sure about the universe."</div>
+<div class="quote"><b>William Shakespeare</b>"To rest or not to rest? That is not even a question."</div>
+<div class="quote"><b>Winston Churchill</b>"I have nothing to offer but toil, tears and snacks."</div>
+<div class="quote"><b>Arnold Schwarzenegger</b>"I'll be back… after a very long nap."</div>
+<div class="quote"><b>Queen Elizabeth II</b>"One must maintain one's dignity at all times. Exceptions may be granted for cramps, chocolate and cancelling absolutely everything."</div>
+<div class="quote"><b>Winnie the Pooh</b>"Sometimes the smallest things take up the most room in your heart. Like a blanket, a movie and your favourite snacks."</div>
+<div class="quote"><b>Mr. Bean</b>"If life gives you cramps, cancel your plans, get comfortable and pretend the outside world doesn't exist."</div></section>
+<section><h2>Rules for hard days 🤍</h2>
+<ul class="rules"><li>You don't have to be productive today.</li><li>You don't have to pretend you're okay.</li><li>Rest is not laziness.</li><li>You matter more than any unfinished task.</li></ul>
+<p class="soft">You don't have to earn a little kindness. You deserve it, even on your worst days.</p></section>
+<section><h2>Open when…</h2>
+<details><summary>the cramps are being rude</summary><p>Grab something warm for your tummy, curl up however feels good, and play something soft in the background. You don't have to be strong today. If the pain gets really bad or feels unusual, please see a doctor.</p></details>
+<details><summary>you're moody for no reason</summary><p>Be as grumpy as you like. I can handle your moods. Send the grumpy texts my way.</p></details>
+<details><summary>you're craving something</summary><p>Official permission granted. Eat the thing. All the things.</p></details>
+<details><summary>you can't sleep</summary><p>Put the phone down after this one. Do a few slow breaths and think of something silly and happy.</p></details>
+<details><summary>you're bored of resting</summary><p>Put on a comfort movie or a favourite playlist, get cosy and do absolutely nothing useful. That's today's whole job.</p></details></section>
+<footer><p>Take it slow, Alooo. I'm only a message away.</p><p class="soft">With care, Dito 💜</p></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);let t,on=false,inh=false;
+function step(){inh=!inh;$('orb').style.transform=inh?'scale(1.1)':'scale(.6)';$('cue').textContent=inh?'Breathe in…':'Breathe out…';t=setTimeout(step,4000)}
+$('breathe').onclick=()=>{on=!on;$('breathe').textContent=on?'Stop':'Start';if(on)step();else{clearTimeout(t);inh=false;$('orb').style.transform='scale(.6)';$('cue').textContent="Nicely done."}};
+const hug=on=>{$('warm').classList.toggle('on',on);$('hugmsg').textContent=on?"Holding you… stay as long as you like 🫂":"Hug saved for later. Come back anytime."};
+$('hug').onpointerdown=()=>hug(true);
+['pointerup','pointercancel','pointerleave','blur'].forEach(e=>$('hug').addEventListener(e,()=>{if($('warm').classList.contains('on'))hug(false)}));
+$('hug').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();hug(true)}};
+$('hug').onkeyup=()=>hug(false);
+$('hug').oncontextmenu=e=>e.preventDefault();
+const pain=["Good. Stay cosy and put on something that makes you smile 🎧","Heat pack time. Curl up and take it slow.","I'm sorry, Alooo. Stop everything, get warm and try the breathing below.","Please don't handle this alone. Tell someone near you now, and see a doctor if it feels unbearable or unusual."];
+[...$('meter').children].forEach((x,i)=>x.onclick=()=>$('painmsg').textContent=pain[i]);
+let ac;function popSound(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime,n=Math.floor(ac.sampleRate*.05),buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,5);const s=ac.createBufferSource();s.buffer=buf;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=900+Math.random()*700;f.Q.value=.7;const g=ac.createGain();g.gain.value=.22;s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t)}catch(e){}}
+function fill(){$('bubbles').innerHTML='';for(let i=0;i<20;i++){const x=document.createElement('button');x.setAttribute('aria-label','Pop bubble');x.onclick=()=>{if(!x.classList.contains('pop')){x.classList.add('pop');popSound()}};$('bubbles').append(x)}}
+$('refill').onclick=fill;fill();
+const notes=["You're doing better than you think.","Reminder: you're allowed to cancel everything and be a blanket roll.","Why did the potato rest all day? It was a couch potato. Today you can be one too 🥔","This day will pass. Be gentle with yourself till then.","You deserve snacks and zero responsibilities.","Alooo status today: off duty.","Today's only assignment: be gentle with yourself.","The world can wait. Your comfort comes first.","Sending you an imaginary blanket, your favourite snack and unlimited permission to do absolutely nothing."];let k=0;
+$('jar').onclick=()=>$('note').textContent=notes[k++%notes.length];
+const face=(e,m)=>{$('eyes').setAttribute('d',e);$('mouth').setAttribute('d',m)};
+const happy=['M68 82q9-9 18 0M114 82q9-9 18 0','M85 103q15 14 30 0'];
+const faces=[happy,['M70 80h14M116 80h14','M88 108h24'],['M68 76l16 7M132 76l-16 7','M88 112q12-10 24 0'],['M68 74l16 8-16 6M132 74l-16 8 16 6','M86 114q14-16 28 0']];
+[...$('meter').children].forEach((x,i)=>x.addEventListener('click',()=>{face(...faces[i]);$('say').textContent=["Potato is chilling with you.","Potato felt that too.","Potato is pulling the blanket closer.","Potato is staying right here with you."][i]}));
+const pokes=["Hey! I'm resting too.","Fine, one more poke.","I'm a potato. You're an Alooo. We're family.","My job today: sit here and agree with you.","Whatever annoyed you, I'm annoyed at it too."];let q=0;
+$('spud').onclick=()=>{face(...happy);$('say').textContent=pokes[q++%pokes.length]};
+document.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>$(x.dataset.go).scrollIntoView({behavior:'smooth',block:'center'}));
+</script>
